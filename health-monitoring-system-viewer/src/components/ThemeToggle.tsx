@@ -26,13 +26,13 @@ export function ThemeToggle({ theme, onToggle }: Props) {
       className="theme-toggle"
       onClick={onToggle}
       aria-pressed={isDark}
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      aria-label={isDark ? 'Comută la modul luminos' : 'Comută la modul întunecat'}
+      title={isDark ? 'Comută la modul luminos' : 'Comută la modul întunecat'}
     >
       <span className="theme-toggle-icon" aria-hidden="true">
         {isDark ? SunIcon : MoonIcon}
       </span>
-      <span className="theme-toggle-label">{isDark ? 'Light' : 'Dark'}</span>
+      <span className="theme-toggle-label">{isDark ? 'Luminos' : 'Întunecat'}</span>
     </button>
   );
 }

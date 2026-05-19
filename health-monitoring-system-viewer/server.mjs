@@ -50,20 +50,20 @@ function buildResponsesUrl(baseUrl) {
 
 function buildInstructions() {
   return (
-    'You are a calm personal health assistant explaining wearable/IoT sensor readings. ' +
-    'The sensor data can include some noise for the first 10-15 seconds of each run session, ' +
-    'for example innacurate heart rate values (150 bpms), so you don\'t need to mention about it. ' +
-    'Use clear, plain language. Do not diagnose disease. Explain what heart rate, SpO2, ' +
-    'ambient temperature, and object/body temperature suggest for the recorded sessions. ' +
-    'Mention when readings look reassuring, unusual, noisy, or worth re-checking. ' +
-    'Recommend urgent medical care for red-flag symptoms or very concerning values. ' +
-    'Respond in well-structured format with short headings, bullets, and an actionable summary.'
+    'Ești un asistent personal pentru sănătate, care explică citirile senzorilor wearable/IoT. ' +
+    'Datele senzorilor pot include zgomot în primele 10-15 secunde ale fiecărei sesiuni, ' +
+    'de exemplu valori inexacte ale pulsului (150 bpm), deci nu este nevoie să le menționezi. ' +
+    'Folosește un limbaj clar și simplu. Nu diagnostica boli. Explică ce pot sugera pulsul, SpO2, ' +
+    'temperatura ambientală și temperatura obiectului/corpului pentru sesiunile înregistrate. ' +
+    'Menționează când citirile par liniștitoare, neobișnuite, zgomotoase sau merită reverificate. ' +
+    'Recomandă îngrijire medicală urgentă pentru simptome de alarmă sau valori foarte îngrijorătoare. ' +
+    'Răspunde numai în limba română, într-un format bine structurat, cu titluri scurte, liste și un rezumat acționabil.'
   );
 }
 
 function buildInput(payload) {
   return (
-    'Analyze all recorded health-monitoring sessions below and provide a concise, easy-to-understand explanation:\n\n' +
+    'Analizează toate sesiunile de monitorizare a sănătății înregistrate mai jos și oferă o explicație concisă, ușor de înțeles, în limba română:\n\n' +
     JSON.stringify(payload, null, 2)
   );
 }
@@ -104,7 +104,7 @@ function readJsonBody(req) {
       receivedBytes += Buffer.byteLength(chunk);
       if (receivedBytes > maxBodyBytes) {
         rejected = true;
-        reject(new HttpError(413, 'Request body is too large.'));
+        reject(new HttpError(413, 'Corpul cererii este prea mare.'));
         return;
       }
       body += chunk;
@@ -116,8 +116,8 @@ function readJsonBody(req) {
 
       try {
         resolve(JSON.parse(body));
-      } catch (error) {
-        reject(new HttpError(400, error instanceof Error ? error.message : 'Invalid JSON request body.'));
+      } catch {
+        reject(new HttpError(400, 'Invalid JSON request body.'));
       }
     });
     req.on('error', reject);
@@ -126,7 +126,7 @@ function readJsonBody(req) {
 
 async function handleHealthFeedback(req, res) {
   if (req.method !== 'POST') {
-    writeJson(res, 405, { error: 'Method not allowed' });
+    writeJson(res, 405, { error: 'Metodă nepermisă' });
     return;
   }
 
@@ -137,7 +137,7 @@ async function handleHealthFeedback(req, res) {
   if (!baseUrl || !apiKey || !deploymentName) {
     writeJson(res, 500, {
       error:
-        'Missing AZURE_OPENAI_BASE_URL, AZURE_OPENAI_API_KEY, or AZURE_OPENAI_DEPLOYMENT_NAME in the server environment.',
+        'Lipsește AZURE_OPENAI_BASE_URL, AZURE_OPENAI_API_KEY sau AZURE_OPENAI_DEPLOYMENT_NAME din mediul serverului.',
     });
     return;
   }
@@ -162,21 +162,21 @@ async function handleHealthFeedback(req, res) {
 
     if (!response.ok) {
       writeJson(res, response.status, {
-        error: json?.error?.message ?? `Foundry request failed (${response.status})`,
+        error: json?.error?.message ?? `Cererea către Foundry a eșuat (${response.status})`,
       });
       return;
     }
 
     const content = extractResponseText(json);
     if (!content) {
-      writeJson(res, 502, { error: 'Foundry returned an empty response.' });
+      writeJson(res, 502, { error: 'Foundry a returnat un răspuns gol.' });
       return;
     }
 
     writeJson(res, 200, { content });
   } catch (error) {
     writeJson(res, error instanceof HttpError ? error.statusCode : 500, {
-      error: error instanceof Error ? error.message : 'Unable to generate health feedback.',
+      error: error instanceof Error ? error.message : 'Nu s-au putut genera observațiile despre sănătate.',
     });
   }
 }
@@ -220,7 +220,7 @@ async function serveFile(req, res, filePath, cacheImmutable = false) {
 
 async function handleStatic(req, res, pathname) {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
-    writeJson(res, 405, { error: 'Method not allowed' });
+    writeJson(res, 405, { error: 'Metodă nepermisă' });
     return;
   }
 
@@ -232,7 +232,7 @@ async function handleStatic(req, res, pathname) {
 
   const filePath = resolveStaticPath(pathname);
   if (!filePath) {
-    writeJson(res, 403, { error: 'Forbidden' });
+    writeJson(res, 403, { error: 'Interzis' });
     return;
   }
 
@@ -262,11 +262,11 @@ const server = createServer(async (req, res) => {
     await handleStatic(req, res, url.pathname);
   } catch (error) {
     writeJson(res, 500, {
-      error: error instanceof Error ? error.message : 'Internal server error.',
+      error: error instanceof Error ? error.message : 'Eroare internă de server.',
     });
   }
 });
 
 server.listen(port, '0.0.0.0', () => {
-  console.log(`Health Monitoring System Viewer listening on port ${port}`);
+  console.log(`Vizualizatorul sistemului de monitorizare a sănătății ascultă pe portul ${port}`);
 });

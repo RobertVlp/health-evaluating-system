@@ -92,7 +92,7 @@ export function createMqttConnection(
     handlers.onStatus('connected');
     client.subscribe(settings.topic, { qos: 0 }, (err) => {
       if (err) {
-        handlers.onError(`Subscribe failed: ${err.message}`);
+        handlers.onError(`Abonarea a eșuat: ${err.message}`);
       }
     });
   });

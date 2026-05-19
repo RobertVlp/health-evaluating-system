@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { formatDuration, formatNumber, formatTimestamp } from '../lib/format';
+import {
+  formatDuration,
+  formatNumber,
+  formatSampleCount,
+  formatSavedRunCount,
+  formatTimestamp,
+} from '../lib/format';
 import { requestHealthFeedback } from '../lib/foundry';
 import { summarizeRun } from '../lib/stats';
 import type { Run } from '../types';
@@ -39,7 +45,7 @@ export function HistoryModal({
       setFeedbackMarkdown(response);
     } catch (error) {
       setFeedbackError(
-        error instanceof Error ? error.message : 'Unable to generate health feedback.',
+        error instanceof Error ? error.message : 'Nu s-au putut genera observațiile despre sănătate.',
       );
     } finally {
       setIsFeedbackLoading(false);
@@ -71,9 +77,9 @@ export function HistoryModal({
       >
         <header className="modal-header">
           <div>
-            <h2 id="history-modal-title">Run history</h2>
+            <h2 id="history-modal-title">Istoric sesiuni</h2>
             <p className="modal-subtitle">
-              {runs.length} saved run{runs.length === 1 ? '' : 's'} · stored locally in this browser
+              {formatSavedRunCount(runs.length)}
             </p>
           </div>
           <div className="modal-header-actions">
@@ -104,7 +110,7 @@ export function HistoryModal({
                   />
                 </svg>
               </span>
-              {isFeedbackLoading ? 'Reading sessions…' : 'Ask Foundry for Insights'}
+              {isFeedbackLoading ? 'Se citesc sesiunile…' : 'Cere detalii de la Foundry'}
             </button>
             <button
               type="button"
@@ -112,9 +118,9 @@ export function HistoryModal({
               onClick={onClear}
               disabled={runs.length === 0}
             >
-              Clear all
+              Șterge tot
             </button>
-            <button type="button" className="modal-close" aria-label="Close" onClick={onClose}>
+            <button type="button" className="modal-close" aria-label="Închide" onClick={onClose}>
               ×
             </button>
           </div>
@@ -123,7 +129,7 @@ export function HistoryModal({
         <div className="modal-body">
           {runs.length === 0 ? (
             <p className="history-empty">
-              No runs yet. Start recording your medical data by connecting to the MQTT stream.
+              Nu există sesiuni încă. Începe înregistrarea datelor medicale conectându-te la fluxul MQTT.
             </p>
           ) : (
             <>
@@ -151,13 +157,13 @@ export function HistoryModal({
                     </svg>
                   </span>
                   <div>
-                    <h3>AI health notes</h3>
-                    <p>Uses all saved sessions in this browser.</p>
+                    <h3>Note AI despre sănătate</h3>
+                    <p>Folosește toate sesiunile salvate în acest browser.</p>
                   </div>
                 </div>
 
                 {isFeedbackLoading ? (
-                  <p className="ai-feedback-muted">Analyzing recorded parameters…</p>
+                  <p className="ai-feedback-muted">Se analizează parametrii înregistrați…</p>
                 ) : null}
 
                 {feedbackError ? (
@@ -174,8 +180,8 @@ export function HistoryModal({
                   </div>
                 ) : (
                   <p className="ai-feedback-muted">
-                    Select the button above to generate an easy-to-read explanation of
-                    the recorded heart rate, SpO₂, and temperature trends.
+                    Selectează butonul de mai sus pentru a genera o explicație
+                    despre tendințele înregistrate pentru puls, SpO₂ și temperatură.
                   </p>
                 )}
               </section>
@@ -199,8 +205,8 @@ export function HistoryModal({
                           </span>
                         </div>
                         <div className="history-item-meta">
-                          <span>{summary.sampleCount} samples</span>
-                          <span>HR {formatNumber(summary.averages.heartRate, 0)} bpm</span>
+                          <span>{formatSampleCount(summary.sampleCount)}</span>
+                          <span>Puls {formatNumber(summary.averages.heartRate, 0)} bpm</span>
                           <span>SpO₂ {formatNumber(summary.averages.spo2, 0)}%</span>
                           <span>Amb {formatNumber(summary.averages.outsideTemp, 1)}°C</span>
                         </div>
@@ -208,7 +214,7 @@ export function HistoryModal({
                       <button
                         type="button"
                         className="history-delete"
-                        aria-label="Delete run"
+                        aria-label="Șterge sesiunea"
                         onClick={() => onDelete(summary.id)}
                       >
                         ×

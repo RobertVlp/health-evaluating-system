@@ -3,6 +3,7 @@ import {
   formatClock,
   formatDuration,
   formatNumber,
+  formatSampleCount,
   formatTimestamp,
 } from '../lib/format';
 import { summarizeRun } from '../lib/stats';
@@ -25,45 +26,45 @@ export function RunDetail({ run, onClose }: Props) {
   const summary = useMemo(() => summarizeRun(run), [run]);
 
   return (
-    <section className="run-detail" aria-label="Run detail">
+    <section className="run-detail" aria-label="Detalii sesiune">
       <header className="run-detail-header">
         <div>
-          <h2>Run from {formatTimestamp(summary.startedAt)}</h2>
+          <h2>Sesiune din {formatTimestamp(summary.startedAt)}</h2>
           <p>
             {formatClock(summary.startedAt)} → {formatClock(summary.endedAt)} ·{' '}
-            {formatDuration(summary.durationMs)} · {summary.sampleCount} samples
+            {formatDuration(summary.durationMs)} · {formatSampleCount(summary.sampleCount)}
           </p>
         </div>
         <button type="button" className="btn btn-ghost" onClick={onClose}>
-          Close
+          Închide
         </button>
       </header>
 
       <dl className="run-detail-stats">
         <div>
-          <dt>Avg. heart rate</dt>
+          <dt>Puls mediu</dt>
           <dd>{formatNumber(summary.averages.heartRate, 0)} bpm</dd>
         </div>
         <div>
-          <dt>Avg. SpO₂</dt>
+          <dt>SpO₂ medie</dt>
           <dd>{formatNumber(summary.averages.spo2, 0)} %</dd>
         </div>
         <div>
-          <dt>Avg. ambient</dt>
+          <dt>Temperatură ambientală medie</dt>
           <dd>{formatNumber(summary.averages.outsideTemp, 1)} °C</dd>
         </div>
         <div>
-          <dt>Avg. object</dt>
+          <dt>Temperatură obiect medie</dt>
           <dd>{formatNumber(summary.averages.objectTemp, 1)} °C</dd>
         </div>
       </dl>
 
       <div className="chart-grid">
         <MetricChart
-          title="Heart rate (bpm)"
+          title="Puls (bpm)"
           samples={run.samples}
           series={[
-            { key: 'heartRate', label: 'Heart rate', color: COLORS.heart, unit: 'bpm', digits: 0 },
+            { key: 'heartRate', label: 'Puls', color: COLORS.heart, unit: 'bpm', digits: 0 },
           ]}
         />
         <MetricChart
@@ -73,11 +74,11 @@ export function RunDetail({ run, onClose }: Props) {
           series={[{ key: 'spo2', label: 'SpO₂', color: COLORS.spo2, unit: '%', digits: 0 }]}
         />
         <MetricChart
-          title="Temperatures (°C)"
+          title="Temperaturi (°C)"
           samples={run.samples}
           series={[
-            { key: 'outsideTemp', label: 'Ambient', color: COLORS.outsideTemp, unit: '°C', digits: 1 },
-            { key: 'objectTemp', label: 'Object', color: COLORS.objectTemp, unit: '°C', digits: 1 },
+            { key: 'outsideTemp', label: 'Ambientală', color: COLORS.outsideTemp, unit: '°C', digits: 1 },
+            { key: 'objectTemp', label: 'Obiect', color: COLORS.objectTemp, unit: '°C', digits: 1 },
           ]}
         />
       </div>

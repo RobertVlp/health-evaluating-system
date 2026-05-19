@@ -41,7 +41,7 @@ export function MetricCard({
             <dd>{formatNumber(trend.min, digits)}</dd>
           </div>
           <div>
-            <dt>avg</dt>
+            <dt>medie</dt>
             <dd>{formatNumber(trend.avg, digits)}</dd>
           </div>
           <div>

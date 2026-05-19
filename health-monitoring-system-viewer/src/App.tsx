@@ -9,6 +9,7 @@ import { useMqttStream } from './hooks/useMqttStream';
 import { useRunHistory } from './hooks/useRunHistory';
 import { useTheme } from './hooks/useTheme';
 import { loadSettings, saveSettings } from './lib/history';
+import { formatSampleCount, formatSavedRunCount } from './lib/format';
 import type { ConnectionSettings, Run } from './types';
 
 export default function App() {
@@ -72,10 +73,10 @@ export default function App() {
     <div className="app-shell">
       <header className="app-header">
         <div className="app-title">
-          <h1>Health Monitor</h1>
-          <p>Collects real-time data from ESP32</p>
+          <h1>Monitorizare parametrii medicali</h1>
+          <p>Colectează date în timp real de la ESP32</p>
           <span className="app-counter" aria-live="polite">
-            {totalSamplesReceived} samples · {runs.length} saved runs
+            {formatSampleCount(totalSamplesReceived)} · {formatSavedRunCount(runs.length)}
           </span>
         </div>
         <div className="app-toolbar">
@@ -84,7 +85,7 @@ export default function App() {
             className="btn btn-ghost"
             onClick={() => setHistoryOpen(true)}
           >
-            Show history
+            Afișează istoricul
             {runs.length > 0 ? <span className="badge">{runs.length}</span> : null}
           </button>
           <StatusPill connection={connectionStatus} stream={streamStatus} />
@@ -120,9 +121,9 @@ export default function App() {
 
       <footer className="app-footer">
         <span>
-          Subscribed to <code>{settings.topic}</code> on <code>{settings.brokerUrl}</code>
+          Abonat la <code>{settings.topic}</code> pe <code>{settings.brokerUrl}</code>
         </span>
-        <span>&copy; ESR - Health Monitoring System</span>
+        <span>&copy; ESR - Sistem de monitorizare a parametrilor medicali</span>
       </footer>
     </div>
   );

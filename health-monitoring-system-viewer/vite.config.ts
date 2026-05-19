@@ -43,8 +43,8 @@ function readJsonBody(req: IncomingMessage): Promise<unknown> {
     req.on('end', () => {
       try {
         resolve(JSON.parse(body));
-      } catch (error) {
-        reject(error);
+      } catch {
+        reject(new Error('Invalid JSON request body'));
       }
     });
     req.on('error', reject);
@@ -59,20 +59,20 @@ function writeJson(res: ServerResponse, statusCode: number, payload: unknown): v
 
 function buildInstructions(): string {
   return (
-    'You are a calm personal health assistant explaining wearable/IoT sensor readings. ' +
-    'The sensor data can include some noise for the first 10-15 seconds of each run session, ' +
-    'for example innacurate heart rate values (150 bpms), so you don\'t need to mention about it.' +
-    'Use clear, plain language. Do not diagnose disease. Explain what heart rate, SpO2, ' +
-    'ambient temperature, and object/body temperature suggest for the recorded sessions. ' +
-    'Mention when readings look reassuring, unusual, noisy, or worth re-checking. ' +
-    'Recommend urgent medical care for red-flag symptoms or very concerning values. ' +
-    'Respond in well-structured format with short headings, bullets, and an actionable summary.'
+    'Ești un asistent personal calm pentru sănătate, care explică citirile senzorilor wearable/IoT. ' +
+    'Datele senzorilor pot include zgomot în primele 10-15 secunde ale fiecărei sesiuni, ' +
+    'de exemplu valori inexacte ale pulsului (150 bpm), deci nu este nevoie să le menționezi. ' +
+    'Folosește un limbaj clar și simplu. Nu diagnostica boli. Explică ce pot sugera pulsul, SpO2, ' +
+    'temperatura ambientală și temperatura obiectului/corpului pentru sesiunile înregistrate. ' +
+    'Menționează când citirile par liniștitoare, neobișnuite, zgomotoase sau merită reverificate. ' +
+    'Recomandă îngrijire medicală urgentă pentru simptome de alarmă sau valori foarte îngrijorătoare. ' +
+    'Răspunde numai în limba română, într-un format bine structurat, cu titluri scurte, liste și un rezumat acționabil.'
   );
 }
 
 function buildInput(payload: unknown): string {
   return (
-    'Analyze all recorded health-monitoring sessions below and provide a concise, easy-to-understand explanation:\n\n' +
+    'Analizează toate sesiunile de monitorizare a sănătății înregistrate mai jos și oferă o explicație concisă, ușor de înțeles, în limba română:\n\n' +
     JSON.stringify(payload, null, 2)
   );
 }
@@ -99,14 +99,14 @@ function foundryFeedbackPlugin(mode: string): Plugin {
 
   async function handleFeedback(req: IncomingMessage, res: ServerResponse) {
     if (req.method !== 'POST') {
-      writeJson(res, 405, { error: 'Method not allowed' });
+      writeJson(res, 405, { error: 'Metodă nepermisă' });
       return;
     }
 
     if (!baseUrl || !apiKey || !deploymentName) {
       writeJson(res, 500, {
         error:
-          'Missing AZURE_OPENAI_BASE_URL, AZURE_OPENAI_API_KEY, or AZURE_OPENAI_DEPLOYMENT_NAME in .env.',
+          'Lipsește AZURE_OPENAI_BASE_URL, AZURE_OPENAI_API_KEY sau AZURE_OPENAI_DEPLOYMENT_NAME din .env.',
       });
       return;
     }
@@ -131,21 +131,21 @@ function foundryFeedbackPlugin(mode: string): Plugin {
 
       if (!response.ok) {
         writeJson(res, response.status, {
-          error: json?.error?.message ?? `Foundry request failed (${response.status})`,
+          error: json?.error?.message ?? `Cererea către Foundry a eșuat (${response.status})`,
         });
         return;
       }
 
       const content = extractResponseText(json);
       if (!content) {
-        writeJson(res, 502, { error: 'Foundry returned an empty response.' });
+        writeJson(res, 502, { error: 'Foundry a returnat un răspuns gol.' });
         return;
       }
 
       writeJson(res, 200, { content });
     } catch (error) {
       writeJson(res, 500, {
-        error: error instanceof Error ? error.message : 'Unable to generate health feedback.',
+        error: error instanceof Error ? error.message : 'Nu s-au putut genera observațiile despre sănătate.',
       });
     }
   }

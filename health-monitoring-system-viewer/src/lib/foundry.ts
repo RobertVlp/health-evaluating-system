@@ -54,7 +54,7 @@ export function buildFeedbackPayload(runs: Run[]) {
 
 export async function requestHealthFeedback(runs: Run[]): Promise<string> {
   if (runs.length === 0) {
-    throw new Error('No saved runs are available to analyze.');
+    throw new Error('Nu există sesiuni salvate disponibile pentru analiză.');
   }
 
   const response = await fetch('/api/health-feedback', {
@@ -70,12 +70,12 @@ export async function requestHealthFeedback(runs: Run[]): Promise<string> {
     | null;
 
   if (!response.ok) {
-    throw new Error(json?.error ?? `Foundry request failed (${response.status})`);
+    throw new Error(json?.error ?? `Cererea către Foundry a eșuat (${response.status})`);
   }
 
   const content = json?.content;
   if (!content) {
-    throw new Error('Foundry returned an empty response.');
+    throw new Error('Foundry a returnat un răspuns gol.');
   }
 
   return content;

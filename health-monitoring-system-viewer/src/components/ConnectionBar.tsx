@@ -45,7 +45,7 @@ export function ConnectionBar({
     <form className="connection-bar" onSubmit={handleSubmit}>
       <div className="connection-fields">
         <label className="field" htmlFor={brokerInputId}>
-          <span>MQTT broker</span>
+          <span>Broker MQTT</span>
           <input
             id={brokerInputId}
             type="text"
@@ -59,7 +59,7 @@ export function ConnectionBar({
           />
         </label>
         <label className="field" htmlFor={topicInputId}>
-          <span>Topic</span>
+          <span>Topic MQTT</span>
           <input
             id={topicInputId}
             type="text"
@@ -81,10 +81,10 @@ export function ConnectionBar({
           onClick={handleReset}
           disabled={isConnected}
         >
-          Reset
+          Resetează
         </button>
         <button type="submit" className={isConnected ? 'btn btn-danger' : 'btn btn-primary'}>
-          {isConnected ? 'Disconnect' : 'Connect'}
+          {isConnected ? 'Deconectează' : 'Conectează'}
         </button>
       </div>
 

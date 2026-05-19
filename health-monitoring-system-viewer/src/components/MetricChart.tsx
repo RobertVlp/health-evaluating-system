@@ -92,7 +92,7 @@ export function MetricChart({
   yDomain,
   height = 220,
   isStale,
-  emptyMessage = 'Waiting for data…',
+  emptyMessage = 'Se așteaptă date…',
 }: Props) {
   const data = useMemo(() => toChartData(samples), [samples]);
   const hasData = data.length > 0;

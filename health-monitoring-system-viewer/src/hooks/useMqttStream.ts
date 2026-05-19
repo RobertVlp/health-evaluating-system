@@ -141,7 +141,7 @@ export function useMqttStream({
         clientRef.current = createMqttConnection(settings, handlers);
       } catch (error) {
         const message =
-          error instanceof Error ? error.message : 'Unknown connection error';
+          error instanceof Error ? error.message : 'Eroare de conexiune necunoscută';
         setErrorMessage(message);
         setConnectionStatus('error');
       }

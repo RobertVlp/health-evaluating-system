@@ -53,8 +53,8 @@ export function Dashboard({ samples, latest, streamStatus }: Props) {
   const isFrozen = streamStatus === 'stale' || streamStatus === 'stopped';
   const isIdle = streamStatus === 'idle';
   const emptyMessage = isIdle
-    ? 'Waiting for the next acquisition…'
-    : 'Waiting for samples…';
+    ? 'Se așteaptă următoarea achiziție…'
+    : 'Se așteaptă măsurători…';
 
   const stats = useMemo(() => {
     const hr = minMax(samples, (s) => s.heartRate);
@@ -73,7 +73,7 @@ export function Dashboard({ samples, latest, streamStatus }: Props) {
     <div className="dashboard">
       <div className="metric-grid">
         <MetricCard
-          label="Heart rate"
+          label="Puls"
           value={latest?.heartRate ?? Number.NaN}
           unit="bpm"
           digits={0}
@@ -93,7 +93,7 @@ export function Dashboard({ samples, latest, streamStatus }: Props) {
           isStale={isFrozen}
         />
         <MetricCard
-          label="Ambient temp."
+          label="Temp. ambientală"
           value={latest?.outsideTemp ?? Number.NaN}
           unit="°C"
           digits={1}
@@ -103,7 +103,7 @@ export function Dashboard({ samples, latest, streamStatus }: Props) {
           isStale={isFrozen}
         />
         <MetricCard
-          label="Object temp."
+          label="Temp. obiect"
           value={latest?.objectTemp ?? Number.NaN}
           unit="°C"
           digits={1}
@@ -116,12 +116,12 @@ export function Dashboard({ samples, latest, streamStatus }: Props) {
 
       <div className="chart-grid">
         <MetricChart
-          title="Heart rate (bpm)"
+          title="Puls (bpm)"
           samples={samples}
           isStale={isFrozen}
           emptyMessage={emptyMessage}
           series={[
-            { key: 'heartRate', label: 'Heart rate', color: COLORS.heart, unit: 'bpm', digits: 0 },
+            { key: 'heartRate', label: 'Puls', color: COLORS.heart, unit: 'bpm', digits: 0 },
           ]}
         />
         <MetricChart
@@ -135,13 +135,13 @@ export function Dashboard({ samples, latest, streamStatus }: Props) {
           ]}
         />
         <MetricChart
-          title="Temperatures (°C)"
+          title="Temperaturi (°C)"
           samples={samples}
           isStale={isFrozen}
           emptyMessage={emptyMessage}
           series={[
-            { key: 'outsideTemp', label: 'Ambient', color: COLORS.outsideTemp, unit: '°C', digits: 1 },
-            { key: 'objectTemp', label: 'Object', color: COLORS.objectTemp, unit: '°C', digits: 1 },
+            { key: 'outsideTemp', label: 'Ambientală', color: COLORS.outsideTemp, unit: '°C', digits: 1 },
+            { key: 'objectTemp', label: 'Obiect', color: COLORS.objectTemp, unit: '°C', digits: 1 },
           ]}
         />
       </div>

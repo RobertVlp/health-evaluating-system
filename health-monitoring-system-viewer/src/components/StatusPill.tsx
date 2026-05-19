@@ -6,18 +6,18 @@ type Props = {
 };
 
 const CONNECTION_LABEL: Record<ConnectionStatus, string> = {
-  disconnected: 'Disconnected',
-  connecting: 'Connecting…',
-  connected: 'Connected',
-  reconnecting: 'Reconnecting…',
-  error: 'Error',
+  disconnected: 'Deconectat',
+  connecting: 'Se conectează…',
+  connected: 'Conectat',
+  reconnecting: 'Se reconectează…',
+  error: 'Eroare',
 };
 
 const STREAM_LABEL: Record<StreamStatus, string> = {
-  idle: 'Waiting for data',
+  idle: 'Se așteaptă date',
   live: 'Live',
-  stale: 'Stream paused',
-  stopped: 'Acquisition stopped',
+  stale: 'Flux întrerupt',
+  stopped: 'Achiziție oprită',
 };
 
 export function StatusPill({ connection, stream }: Props) {
